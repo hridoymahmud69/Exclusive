@@ -17,7 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
-        then: fn () => Route::middleware('web')->prefix('admin')->name('admin.')->group(__DIR__.'/../routes/super_admin.php'),
+        then: function (): void {
+            Route::middleware('web')->group(__DIR__.'/../routes/auth.php');
+            Route::middleware('web')->prefix('admin')->name('admin.')->group(__DIR__.'/../routes/super_admin.php');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [HandleInertiaRequests::class]);
