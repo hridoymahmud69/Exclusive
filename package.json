@@ -1,0 +1,34 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "check:js-only": "node scripts/check-no-typescript.js",
+        "test:browser": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@tailwindcss/vite": "^4.0.0",
+        "@vitejs/plugin-vue": "^6.1.2",
+        "concurrently": "^10.0.3",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.0.0",
+        "vite": "^8.0.0"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@inertiajs/vue3": "^3.12.0",
+        "@lucide/vue": "^1.96.0",
+        "@vueuse/core": "^15.1.0",
+        "class-variance-authority": "^0.7.1",
+        "cn": "^0.5.2",
+        "reka-ui": "^2.12.0",
+        "tw-animate-css": "^1.5.0",
+        "vue": "^3.5.48",
+        "vue-sonner": "^2.1.0"
+    }
+}
