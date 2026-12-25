@@ -17,7 +17,7 @@ composer dev
 
 ## First super-admin
 
-Set `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in `.env` (12 or more characters, with upper and lower case and a number), then run:
+Set `SUPER_ADMIN_NAME`, `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in `.env` (any 8 characters when `APP_ENV=local`; elsewhere 12 or more, with upper and lower case and a number), then run:
 
 ```sh
 php artisan db:seed --class=SuperAdminSeeder
