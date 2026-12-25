@@ -1,5 +1,5 @@
 <script setup>
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, setLayoutProps, useForm } from '@inertiajs/vue3';
 import FormField from '@/Components/FormField.vue';
 import SelectField from '@/Components/SelectField.vue';
 import { Button } from '@/Components/ui/button';
@@ -18,12 +18,14 @@ const form = useForm({
     role: props.admin.role ?? '',
     is_active: props.admin.is_active,
 }).withPrecognition('put', action);
+
+defineOptions({ layout: AdminLayout });
+setLayoutProps({ title: `Edit ${props.admin.name}` });
 </script>
 
 <template>
-    <AdminLayout>
+    <div class="grid gap-6">
         <Head :title="`Edit ${admin.name}`" />
-        <h1 class="text-2xl font-semibold">Edit {{ admin.name }}</h1>
         <p class="text-muted-foreground">{{ admin.email }}</p>
         <form class="grid max-w-md gap-5" novalidate @submit.prevent="form.put(action)">
             <FormField id="name" v-model="form.name" label="Name" :error="form.errors.name" @change="form.validate('name')" />
@@ -41,5 +43,5 @@ const form = useForm({
             </div>
             <Button type="submit" :disabled="form.processing">Save changes</Button>
         </form>
-    </AdminLayout>
+    </div>
 </template>
