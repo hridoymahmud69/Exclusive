@@ -1,5 +1,5 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, setLayoutProps } from '@inertiajs/vue3';
 import { UserPlus } from '@lucide/vue';
 import { Badge } from '@/Components/ui/badge';
 import { Button } from '@/Components/ui/button';
@@ -10,14 +10,16 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 defineProps({ admins: { type: Object, required: true } });
 
 const { can } = usePermissions();
+
+defineOptions({ layout: AdminLayout });
+setLayoutProps({ title: 'Administrators' });
 </script>
 
 <template>
-    <AdminLayout>
+    <div class="grid gap-6">
         <Head title="Administrators" />
-        <div class="flex items-center justify-between">
-            <h1 class="text-2xl font-semibold">Administrators</h1>
-            <Button v-if="can('admins.create')" as-child>
+        <div v-if="can('admins.create')" class="flex justify-end">
+            <Button as-child>
                 <Link :href="route('admin.admins.create')"><UserPlus />Add administrator</Link>
             </Button>
         </div>
@@ -57,5 +59,5 @@ const { can } = usePermissions();
                 <Link :href="admins.next_page_url">Next</Link>
             </Button>
         </nav>
-    </AdminLayout>
+    </div>
 </template>

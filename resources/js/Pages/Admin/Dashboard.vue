@@ -1,12 +1,23 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import { Head, setLayoutProps } from '@inertiajs/vue3';
+import SectionCards from '@/Components/Admin/SectionCards.vue';
+import SignupsChart from '@/Components/Admin/SignupsChart.vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
+
+defineOptions({ layout: AdminLayout });
+
+defineProps({
+    stats: { type: Object, required: true },
+    signups: { type: Array, required: true },
+});
+
+setLayoutProps({ title: 'Dashboard' });
 </script>
 
 <template>
-    <AdminLayout>
+    <div class="grid gap-6">
         <Head title="Dashboard" />
-        <h1 class="text-2xl font-semibold">Dashboard</h1>
-        <p class="text-muted-foreground">Store figures will appear here once there are orders.</p>
-    </AdminLayout>
+        <SectionCards :stats="stats" />
+        <SignupsChart :signups="signups" />
+    </div>
 </template>

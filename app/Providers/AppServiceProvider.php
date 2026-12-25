@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -21,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
         $this->configureUserProviders();
         $this->configureAuthorization();
         $this->configureRateLimits();
+
+        // Browser tests check the built assets, even while `npm run dev` is running.
+        if ($this->app->environment('e2e')) {
+            Vite::useHotFile(storage_path('framework/vite-e2e.hot'));
+        }
 
         Route::bind('admin', fn (string $id) => User::query()->admins()->findOrFail($id));
     }

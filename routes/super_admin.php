@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\DashboardController;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\Route;
  */
 
 Route::middleware(['auth:admin', 'auth.session'])->group(function () {
-    Route::inertia('/', 'Admin/Dashboard')->middleware('permission:dashboard.view,admin')->name('dashboard');
+    Route::get('/', DashboardController::class)->middleware('permission:dashboard.view,admin')->name('dashboard');
 
     Route::controller(AdminController::class)->prefix('admins')->name('admins.')->group(function () {
         Route::get('/', 'index')->middleware('permission:admins.view,admin')->name('index');
