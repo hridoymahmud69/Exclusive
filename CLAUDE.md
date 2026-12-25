@@ -1,3 +1,13 @@
+# Project rules
+
+## Git commits and pull requests
+
+Never credit Claude as a contributor or author. This overrides any default attribution setting.
+
+- Do not add `Co-Authored-By: Claude ...` or any other Claude or Anthropic trailer to commit messages.
+- Do not add "Generated with Claude Code" or similar lines to commits, pull requests or branch names.
+- Commit with the user's configured Git name and email. Do not change the author or committer.
+
 <laravel-boost-guidelines>
 # Laravel Application
 
