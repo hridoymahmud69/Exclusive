@@ -8,6 +8,23 @@ Never credit Claude as a contributor or author. This overrides any default attri
 - Do not add "Generated with Claude Code" or similar lines to commits, pull requests or branch names.
 - Commit with the user's configured Git name and email. Do not change the author or committer.
 
+## Vue components
+
+Write the code directly in the page or layout file first. Do not split a page into components by default.
+
+Create a component only when:
+
+- **It is repetitive:** the same markup is used more than once, on one page or across several. Typical cases are repeated, dynamic parts that take different data, such as cards, table rows and list items.
+- **The page file has become too big to work with.** Then move out the largest self-contained part, not every section.
+
+Do not create a component because something might be reused later, or only to make a page look tidier.
+
+Where components go:
+
+- `resources/js/Components/`: global components used across the app, such as select, phone and other form inputs. Check here for an existing one before creating another.
+- `resources/js/Components/<Area>/`, such as `Admin` or `Auth`: components used only within that area.
+- `resources/js/Components/ui/`: shadcn-vue components only. Add them with `npx shadcn-vue@latest add <name>` and do not put our own components here.
+
 <laravel-boost-guidelines>
 # Laravel Application
 
