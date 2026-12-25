@@ -53,3 +53,13 @@ it('will not turn a customer into the super-admin', function () {
 
     expect(fn () => $this->seed(SuperAdminSeeder::class))->toThrow(RuntimeException::class);
 });
+
+it('accepts a simple 8-digit password only in the local environment', function () {
+    config(['auth.super_admin.password' => '12345678']);
+    expect(fn () => $this->seed(SuperAdminSeeder::class))->toThrow(RuntimeException::class);
+
+    app()->detectEnvironment(fn () => 'local');
+    $this->seed(SuperAdminSeeder::class);
+
+    expect(User::sole()->isActiveSuperAdmin())->toBeTrue();
+});

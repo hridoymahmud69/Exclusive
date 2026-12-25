@@ -45,6 +45,11 @@ enum Area
 
     public function passwordRule(): Password
     {
+        // Any 8 characters will do while developing, such as 12345678. The real rules apply everywhere else.
+        if (app()->isLocal()) {
+            return Password::min(8);
+        }
+
         return $this === self::Admin
             ? Password::min(12)->mixedCase()->numbers()
             : Password::min(8)->letters()->numbers();
