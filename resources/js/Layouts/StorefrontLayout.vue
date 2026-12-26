@@ -12,6 +12,7 @@ const page = usePage();
                 <Link :href="route('home')" class="text-lg font-semibold">Exclusive</Link>
                 <div v-if="page.props.auth.user" class="flex items-center gap-2">
                     <Button as-child variant="ghost"><Link :href="route('account')">Account</Link></Button>
+                    <Button as-child variant="ghost"><Link :href="route('profile.edit')">Profile</Link></Button>
                     <Button as-child variant="outline">
                         <Link :href="route('logout')" method="post" as="button">Log out</Link>
                     </Button>

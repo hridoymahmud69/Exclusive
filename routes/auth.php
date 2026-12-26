@@ -79,4 +79,11 @@ Route::middleware(['auth:web', 'auth.session'])->group(function () {
         ->middleware('throttle:6,1')->name('verification.send');
     Route::get('verify-email/{id}/{hash}', [Storefront\VerifyEmailController::class, 'verify'])
         ->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+
+    Route::get('confirm-password', [Storefront\ConfirmPasswordController::class, 'create'])->name('password.confirm');
+
+    Route::middleware('throttle:auth-forms')->group(function () {
+        Route::post('confirm-password', [Storefront\ConfirmPasswordController::class, 'store'])->name('password.confirm.store');
+        Route::put('password', [Storefront\PasswordController::class, 'update'])->name('password.update');
+    });
 });

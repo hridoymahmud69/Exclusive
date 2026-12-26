@@ -18,7 +18,7 @@ class GuardSession
     public static function started(Request $request, Area $area): void
     {
         // A hash left by a previous login on this guard would make AuthenticateGuardSession reject this one.
-        $request->session()->forget('password_hash_'.$area->guard());
+        $request->session()->forget(['password_hash_'.$area->guard(), 'auth.password_confirmed_at']);
         $request->session()->regenerate();
     }
 
@@ -27,7 +27,7 @@ class GuardSession
         Auth::guard($area->guard())->logout();
 
         // Not invalidate(): that would log out the other guard too.
-        $request->session()->forget('password_hash_'.$area->guard());
+        $request->session()->forget(['password_hash_'.$area->guard(), 'auth.password_confirmed_at']);
         $request->session()->regenerate(destroy: true);
         $request->session()->regenerateToken();
     }
