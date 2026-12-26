@@ -77,3 +77,51 @@ test('a restricted administrator is refused', async ({ page }) => {
     expect(response.status()).toBe(403);
     await expect(page.getByRole('heading', { name: 'You do not have access to this page' })).toBeVisible();
 });
+
+test('a customer edits their profile, changes password and deletes the account', async ({ page }) => {
+    await page.goto('/register');
+    await page.getByLabel('Name').fill('Pat Profile');
+    await page.getByLabel('Email').fill('pat@example.com');
+    await page.getByLabel('Password', { exact: true }).fill('secret-123');
+    await page.getByLabel('Confirm password').fill('secret-123');
+    await page.locator('form').getByRole('button', { name: 'Create account' }).click();
+    await expect(page.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
+    // Drops a live validation request the registration form may still have waiting. It would overlap the next submit.
+    await page.reload();
+    await page.getByRole('link', { name: 'Profile' }).click();
+
+    await page.getByLabel('Name').fill('Pat Renamed');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Your profile is saved.')).toBeVisible();
+    await expect(page.getByLabel('Name')).toHaveValue('Pat Renamed');
+
+    await page.getByLabel('Current password').fill('secret-123');
+    await page.getByLabel('New password', { exact: true }).fill('secret-456');
+    await page.getByLabel('Confirm new password').fill('secret-456');
+    await page.getByRole('button', { name: 'Change password' }).click();
+    await expect(page.getByText('Your password is changed.')).toBeVisible();
+    await expect(page.getByLabel('Current password')).toHaveValue('');
+    await expect(page.getByLabel('New password', { exact: true })).toHaveValue('');
+
+    await page.getByLabel('Enter your password to confirm').fill('secret-123');
+    await page.getByRole('button', { name: 'Delete account' }).click();
+    await expect(page.getByText('The password is incorrect.')).toBeVisible();
+    await page.getByLabel('Enter your password to confirm').fill('secret-456');
+    await page.getByRole('button', { name: 'Delete account' }).click();
+    await expect(page.getByRole('link', { name: 'Log in' })).toBeVisible();
+});
+
+test('the Back button shows no private data after logging out', async ({ page }) => {
+    await logIn(page, '/admin/login', 'super@example.com');
+    await page.getByRole('link', { name: 'Administrators' }).click();
+    await expect(page.getByText('support@example.com')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Your account' }).click();
+    await page.getByRole('menuitem', { name: 'Log out' }).click();
+    await expect(page).toHaveURL('/admin/login');
+
+    await page.goBack();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByText('support@example.com')).toHaveCount(0);
+    await expect(page).toHaveURL('/admin/login');
+});

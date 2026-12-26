@@ -9,9 +9,10 @@ const page = usePage();
     <div class="flex min-h-screen flex-col">
         <header class="border-b">
             <nav aria-label="Main" class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-                <Link :href="route('home')" class="text-lg font-semibold">Exclusive</Link>
+                <Link :href="route('home')" class="text-lg font-semibold">{{ page.props.shop.name }}</Link>
                 <div v-if="page.props.auth.user" class="flex items-center gap-2">
                     <Button as-child variant="ghost"><Link :href="route('account')">Account</Link></Button>
+                    <Button as-child variant="ghost"><Link :href="route('profile.edit')">Profile</Link></Button>
                     <Button as-child variant="outline">
                         <Link :href="route('logout')" method="post" as="button">Log out</Link>
                     </Button>
