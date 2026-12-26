@@ -85,6 +85,9 @@ test('a customer edits their profile, changes password and deletes the account',
     await page.getByLabel('Password', { exact: true }).fill('secret-123');
     await page.getByLabel('Confirm password').fill('secret-123');
     await page.locator('form').getByRole('button', { name: 'Create account' }).click();
+    await expect(page.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
+    // Drops a live validation request the registration form may still have waiting. It would overlap the next submit.
+    await page.reload();
     await page.getByRole('link', { name: 'Profile' }).click();
 
     await page.getByLabel('Name').fill('Pat Renamed');
@@ -106,4 +109,19 @@ test('a customer edits their profile, changes password and deletes the account',
     await page.getByLabel('Enter your password to confirm').fill('secret-456');
     await page.getByRole('button', { name: 'Delete account' }).click();
     await expect(page.getByRole('link', { name: 'Log in' })).toBeVisible();
+});
+
+test('the Back button shows no private data after logging out', async ({ page }) => {
+    await logIn(page, '/admin/login', 'super@example.com');
+    await page.getByRole('link', { name: 'Administrators' }).click();
+    await expect(page.getByText('support@example.com')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Your account' }).click();
+    await page.getByRole('menuitem', { name: 'Log out' }).click();
+    await expect(page).toHaveURL('/admin/login');
+
+    await page.goBack();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByText('support@example.com')).toHaveCount(0);
+    await expect(page).toHaveURL('/admin/login');
 });

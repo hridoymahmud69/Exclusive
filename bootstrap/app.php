@@ -46,7 +46,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             if ($status === 419) {
-                return back()->with('status', 'The page expired, please try again.');
+                return back()->with('error', 'The page expired, please try again.');
             }
 
             // Server errors keep Laravel's debug page while developing.

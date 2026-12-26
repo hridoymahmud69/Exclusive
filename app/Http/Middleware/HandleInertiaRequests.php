@@ -30,7 +30,22 @@ class HandleInertiaRequests extends Middleware
                     'permissions' => $user && $area === Area::Admin ? AdminAuthority::permissionsOf($user) : [],
                 ];
             },
-            'flash' => fn () => ['status' => $request->session()->get('status')],
+            'flash' => fn () => [
+                'status' => $request->session()->get('status'),
+                'error' => $request->session()->get('error'),
+            ],
+        ];
+    }
+
+    /**
+     * Sent once and then remembered by the browser. Everything here is public, so list each setting by name.
+     *
+     * @return array<string, callable>
+     */
+    public function shareOnce(Request $request): array
+    {
+        return [
+            'shop' => fn () => ['name' => config('shop.name')],
         ];
     }
 }

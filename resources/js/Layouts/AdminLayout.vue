@@ -87,10 +87,10 @@ const logOut = () => router.post(window.route('admin.logout'));
                 <SidebarHeader>
                     <SidebarMenu>
                         <SidebarMenuItem>
-                            <SidebarMenuButton as-child tooltip="Exclusive admin">
+                            <SidebarMenuButton as-child :tooltip="`${page.props.shop.name} admin`">
                                 <Link :href="route('admin.dashboard')" @click="setOpenMobile(false)">
                                     <Store />
-                                    <span class="text-base font-semibold">Exclusive admin</span>
+                                    <span class="text-base font-semibold">{{ page.props.shop.name }} admin</span>
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>

@@ -6,6 +6,7 @@ use App\Enums\Area;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Inertia\Inertia;
 
 /**
  * Session handling for two guards that share one cookie: each may only touch its own state.
@@ -30,6 +31,9 @@ class GuardSession
         $request->session()->forget(['password_hash_'.$area->guard(), 'auth.password_confirmed_at']);
         $request->session()->regenerate(destroy: true);
         $request->session()->regenerateToken();
+
+        // Makes pages kept by the browser unreadable, so the Back button cannot show private data.
+        Inertia::clearHistory();
     }
 
     /**
