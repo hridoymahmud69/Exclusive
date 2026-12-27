@@ -35,7 +35,7 @@ enum Area
 
     public function page(string $name): string
     {
-        return "{$this->name}/{$name}";
+        return ($this === self::Admin ? 'SuperAdmin' : 'Storefront')."/{$name}";
     }
 
     public function home(): string

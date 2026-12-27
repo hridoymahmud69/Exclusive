@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\SuperAdmin;
 
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
@@ -21,7 +21,7 @@ class DashboardController extends Controller
         $signups = $this->dailySignups();
         $customers = User::query()->where('type', UserType::Customer);
 
-        return Inertia::render('Admin/Dashboard', [
+        return Inertia::render('SuperAdmin/Dashboard', [
             'stats' => [
                 'total' => (clone $customers)->count(),
                 'verified' => (clone $customers)->whereNotNull('email_verified_at')->count(),

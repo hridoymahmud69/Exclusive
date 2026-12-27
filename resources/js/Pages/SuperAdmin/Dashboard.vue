@@ -1,8 +1,8 @@
 <script setup>
 import { Head, setLayoutProps } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import SignupsChart from '@/Components/Admin/SignupsChart.vue';
-import StatCard from '@/Components/Admin/StatCard.vue';
+import SignupsChart from '@/Components/SuperAdmin/SignupsChart.vue';
+import StatCard from '@/Components/SuperAdmin/StatCard.vue';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
 
 defineOptions({ layout: AdminLayout });
