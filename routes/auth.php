@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\Auth as Admin;
 use App\Http\Controllers\Storefront\Auth as Storefront;
+use App\Http\Controllers\SuperAdmin\Auth as SuperAdmin;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
@@ -18,16 +18,16 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('guest:admin')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('login', [Admin\LoginController::class, 'create'])->name('login');
-    Route::get('forgot-password', [Admin\ForgotPasswordController::class, 'create'])->name('password.request');
-    Route::get('reset-password/{token}', [Admin\ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::get('login', [SuperAdmin\LoginController::class, 'create'])->name('login');
+    Route::get('forgot-password', [SuperAdmin\ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::get('reset-password/{token}', [SuperAdmin\ResetPasswordController::class, 'create'])->name('password.reset');
 
     Route::middleware(HandlePrecognitiveRequests::class)->group(function () {
-        Route::post('login', [Admin\LoginController::class, 'store'])->name('login.store');
+        Route::post('login', [SuperAdmin\LoginController::class, 'store'])->name('login.store');
 
         Route::middleware('throttle:auth-forms')->group(function () {
-            Route::post('forgot-password', [Admin\ForgotPasswordController::class, 'store'])->name('password.email');
-            Route::post('reset-password', [Admin\ResetPasswordController::class, 'store'])->name('password.store');
+            Route::post('forgot-password', [SuperAdmin\ForgotPasswordController::class, 'store'])->name('password.email');
+            Route::post('reset-password', [SuperAdmin\ResetPasswordController::class, 'store'])->name('password.store');
         });
     });
 });
@@ -39,7 +39,7 @@ Route::middleware('guest:admin')->prefix('admin')->name('admin.')->group(functio
 */
 
 Route::middleware(['auth:admin', 'auth.session'])->prefix('admin')->name('admin.')->group(function () {
-    Route::post('logout', [Admin\LoginController::class, 'destroy'])->name('logout');
+    Route::post('logout', [SuperAdmin\LoginController::class, 'destroy'])->name('logout');
 });
 
 /*

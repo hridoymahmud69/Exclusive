@@ -1,25 +1,24 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+namespace App\Http\Requests\SuperAdmin;
 
-use App\Models\User;
 use App\Support\AdminAuthority;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreAdminRequest extends FormRequest
+class UpdateAdminRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user('admin')->can('create', User::class);
+        return $this->user('admin')->can('update', $this->route('admin'));
     }
 
     public function rules(): array
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)],
             'role' => ['required', 'string', Rule::in(AdminAuthority::assignableRoles($this->user('admin')))],
+            'is_active' => ['required', 'boolean'],
         ];
     }
 }

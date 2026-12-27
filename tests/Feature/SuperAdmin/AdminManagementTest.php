@@ -1,12 +1,10 @@
 <?php
 
-use App\Actions\Admin\UpdateAdmin;
 use App\Enums\AdminRole;
 use App\Enums\UserType;
 use App\Models\User;
 use App\Notifications\AdminInvitation;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Validation\ValidationException;
 use Inertia\Testing\AssertableInertia;
 use Spatie\Permission\Models\Role;
 
@@ -91,14 +89,17 @@ it('stops a manager from editing a super-admin, and anyone from editing themselv
 
 it('protects the last active super-admin', function (string $role, bool $active) {
     $super = admin(AdminRole::SuperAdmin);
-    User::factory()->admin(AdminRole::SuperAdmin)->inactive()->create();
-    $update = fn () => app(UpdateAdmin::class)->handle($super, $super->name, $role, $active);
+    $actor = admin(AdminRole::SuperAdmin);
+    $this->actingAs($actor, 'admin');
+    $update = fn () => $this->put("/admin/admins/{$super->id}", changes($super, ['role' => $role, 'is_active' => $active]));
 
-    expect($update)->toThrow(ValidationException::class);
+    // Disabled by someone else while their own request was already running.
+    User::whereKey($actor->id)->update(['is_active' => false]);
+    $update()->assertSessionHasErrors(['role' => 'The last active super-admin cannot be disabled or lose the role.']);
     expect($super->fresh()->isActiveSuperAdmin())->toBeTrue();
 
-    admin(AdminRole::SuperAdmin);
-    $update();
+    User::whereKey($actor->id)->update(['is_active' => true]);
+    $update()->assertSessionHasNoErrors();
     expect($super->fresh()->isActiveSuperAdmin())->toBeFalse();
 })->with([['manager', true], ['super-admin', false]]);
 
@@ -109,7 +110,7 @@ it('cannot reach customers through admin management', function () {
     $this->get("/admin/admins/{$customer->id}/edit")->assertNotFound();
     $this->put("/admin/admins/{$customer->id}", ['name' => 'X', 'role' => 'manager', 'is_active' => true])->assertNotFound();
     $this->get('/admin/admins')->assertInertia(fn (AssertableInertia $page) => $page
-        ->component('Admin/Admins/Index')->has('admins.data', 1)->where('admins.data.0.can_update', false));
+        ->component('SuperAdmin/Admins/Index')->has('admins.data', 1)->where('admins.data.0.can_update', false));
 });
 
 it('validates live without creating an administrator', function () {

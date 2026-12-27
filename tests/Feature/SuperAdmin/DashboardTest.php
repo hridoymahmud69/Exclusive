@@ -21,7 +21,7 @@ it('counts customers only, over the right periods', function () {
     User::factory()->unverified()->create(['created_at' => today()->subYear()]);
 
     $this->actingAs(admin(AdminRole::Support), 'admin')->get('/admin')
-        ->assertInertia(fn (AssertableInertia $page) => $page->component('Admin/Dashboard')
+        ->assertInertia(fn (AssertableInertia $page) => $page->component('SuperAdmin/Dashboard')
             ->where('stats', ['total' => 9, 'verified' => 8, 'last_30_days' => 3, 'previous_30_days' => 2])
             ->has('signups', 90)
             ->where('signups.0', ['date' => '2026-09-27', 'customers' => 1])

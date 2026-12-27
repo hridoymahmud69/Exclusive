@@ -49,14 +49,14 @@ const links = [
     {
         title: 'Dashboard',
         route: 'admin.dashboard',
-        pages: 'Admin/Dashboard',
+        pages: 'SuperAdmin/Dashboard',
         permission: 'dashboard.view',
         icon: LayoutDashboard,
     },
     {
         title: 'Administrators',
         route: 'admin.admins.index',
-        pages: 'Admin/Admins/',
+        pages: 'SuperAdmin/Admins/',
         permission: 'admins.view',
         icon: ShieldCheck,
     },
