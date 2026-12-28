@@ -1,6 +1,6 @@
 # Exclusive: Storefront Implementation Plan
 
-Status: revision 2, waiting for approval to start. Branch: `feature/storefront`. Prepared 2026-12-28. Open decisions are listed at the end.
+Status: approved 2026-12-28. Stage 1 is built and waiting for review; stages 2 to 9 have not started. Branch: `feature/storefront`. Prepared 2026-12-28. Open decisions are listed at the end.
 
 Design: Figma file `aUeW9PJQpf3HtFsZDnh0Vu` (11 desktop screens, 1440px wide, no mobile designs).
 
@@ -53,8 +53,9 @@ Design: Figma file `aUeW9PJQpf3HtFsZDnh0Vu` (11 desktop screens, 1440px wide, no
 3. `app.css`: under `.storefront`, override primary `#C93636`, hover `#B52B2B`, muted surface `#F5F5F5`, muted text `#666666` and the corner radius. Add new tokens for sale green `#00FF66` (black text), in-stock `#15803D` and the Inter and Poppins fonts. `:root` stays unchanged.
 4. Rebuild `StorefrontLayout`: promo bar, navigation, search box, wishlist and cart icons, account menu, footer, and a sheet menu on small screens. Every shared value is read safely, so the header also renders without user or cart data.
 5. `Error.vue`: shop design for shop URLs, current page for `/admin` URLs.
-6. Restyle Log In, Sign Up and the password pages in their own page files. The shared forms are reused as they are, styled from a wrapper class.
-7. Update browser tests for the new account menu.
+6. Restyle the login pages. Log In and Sign Up hold all their own markup and use no components except the layout. The password and verification pages reuse the shared forms as they are, inside `AuthPage`.
+7. `Navbar` and `Footer` are components in `Components/Storefront`; the layout only places them around the page.
+8. Update browser tests for the new account menu.
 
 **Tests:** the shop body class is missing on admin pages; unknown shop and admin URLs return 404 and render; login and registration behave as before. Compare admin login and dashboard screenshots before and after.
 

@@ -32,7 +32,8 @@ test('both logins work side by side and log out separately', async ({ page }) =>
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
 
     await page.goto('/account');
-    await page.getByRole('button', { name: 'Log out' }).click();
+    await page.getByRole('button', { name: 'Your account' }).click();
+    await page.getByRole('menuitem', { name: 'Log out' }).click();
     await expect(page).toHaveURL('/login');
 
     await page.goto('/admin');
@@ -88,7 +89,8 @@ test('a customer edits their profile, changes password and deletes the account',
     await expect(page.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
     // Drops a live validation request the registration form may still have waiting. It would overlap the next submit.
     await page.reload();
-    await page.getByRole('link', { name: 'Profile' }).click();
+    await page.getByRole('button', { name: 'Your account' }).click();
+    await page.getByRole('menuitem', { name: 'Profile' }).click();
 
     await page.getByLabel('Name').fill('Pat Renamed');
     await page.getByRole('button', { name: 'Save' }).click();

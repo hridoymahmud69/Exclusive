@@ -1,8 +1,7 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import AuthCard from '@/Components/Auth/AuthCard.vue';
 import ResetPasswordForm from '@/Components/Auth/ResetPasswordForm.vue';
-import StorefrontLayout from '@/Layouts/StorefrontLayout.vue';
+import AuthPage from '@/Components/Storefront/AuthPage.vue';
 
 defineProps({
     token: { type: String, required: true },
@@ -11,10 +10,8 @@ defineProps({
 </script>
 
 <template>
-    <StorefrontLayout>
+    <AuthPage title="Set your password" description="Choose a password you do not use anywhere else.">
         <Head title="Set password" />
-        <AuthCard title="Set your password">
-            <ResetPasswordForm :action="route('password.store')" :token="token" :email="email" />
-        </AuthCard>
-    </StorefrontLayout>
+        <ResetPasswordForm :action="route('password.store')" :token="token" :email="email" />
+    </AuthPage>
 </template>
