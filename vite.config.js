@@ -14,6 +14,9 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                // Shop only. app.blade.php loads each area's own fonts.
+                bunny('Poppins', { weights: [400, 500, 600] }),
+                bunny('Inter', { weights: [600, 700] }),
             ],
         }),
         tailwindcss(),
