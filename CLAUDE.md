@@ -34,6 +34,8 @@ Write business logic in the controller method that uses it. Do not add Action, S
 
 ## Vue pages and components
 
+Before any shop UI work, read `.claude/specs/storefront-design-system.md` and follow the `storefront-design` skill.
+
 The page file holds most of the code. Write markup and logic directly in the page or layout first, and do not split it into components by default.
 
 Create a component only when:
@@ -49,7 +51,7 @@ Where components go:
 - `resources/js/Components/<Area>/`, such as `SuperAdmin` or `Auth`: components used only within that area.
 - `resources/js/Components/ui/`: shadcn-vue components only, in lowercase folders. Add them with `npx shadcn-vue@latest add <name>` and do not put our own components here.
 
-Forms use `useForm(...).withPrecognition(method, url)` with `FormField` and `SelectField`. Their routes need the `HandlePrecognitiveRequests` middleware. Admin pages use `defineOptions({ layout: AdminLayout })` and `setLayoutProps({ title })`.
+Forms use `useForm(...).withPrecognition(method, url)` with `FormField` and `SelectField`. Their routes need the `HandlePrecognitiveRequests` middleware. The only exception is the shop's `Login.vue` and `Register.vue`, which keep their fields inline (rule B5 in the storefront design system). Admin pages use `defineOptions({ layout: AdminLayout })` and `setLayoutProps({ title })`.
 
 ## Folders and routes
 
