@@ -24,6 +24,8 @@ Never credit Claude as a contributor or author. This overrides any default attri
 
 ## Controllers and business logic
 
+Before any backend work, read `.claude/specs/backend-development.md` and follow the `backend-development` skill. Its rule A2 says when complex or shared logic moves to an Action or Service class, as an exception to the default below.
+
 Write business logic in the controller method that uses it. Do not add Action, Service or Repository classes by default.
 
 - **Validation** goes in a Form Request (`app/Http/Requests`). A single password check may stay in the controller.
